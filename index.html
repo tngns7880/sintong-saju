@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1F3A3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="신통선생방통사주">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="신통선생방통사주">
+<title>신통선생방통사주</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="brand">
+        <span class="seal seal-cover" aria-hidden="true">曆</span>
+        <div class="brand-text">
+          <h1>신통선생방통사주</h1>
+          <p>四柱萬歲曆 · 손 안의 책력</p>
+        </div>
+      </div>
+      <button type="button" class="who" id="btnProfile" data-action="open-people" aria-label="사주 명단 열기 — 저장된 사람 전환·관리">
+        <span class="who-top"><span class="who-name" id="whoName">김민수</span><span class="who-caret" aria-hidden="true">▾</span></span>
+        <span class="who-sub" id="whoSub">1990.05.15 · 시 미상</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 첫 화면 맨 위: 오늘의 길일·흉일 공지 배너 (탭하면 이달의 길일·흉일 달력) -->
+  <button type="button" class="notice" id="dayBanner" data-action="open-calendar"></button>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="신통선생방통사주 화면">
+    <button type="button" class="tab" role="tab" id="tab-today" data-action="set-tab" data-tab="today" aria-controls="panel-today" aria-selected="true"><span class="tab-hanja">今日</span><span class="tab-ko">오늘</span></button>
+    <button type="button" class="tab" role="tab" id="tab-chart" data-action="set-tab" data-tab="chart" aria-controls="panel-chart" aria-selected="false"><span class="tab-hanja">四柱</span><span class="tab-ko">만세력</span></button>
+    <button type="button" class="tab" role="tab" id="tab-ohang" data-action="set-tab" data-tab="ohang" aria-controls="panel-ohang" aria-selected="false"><span class="tab-hanja">五行</span><span class="tab-ko">오행</span></button>
+    <button type="button" class="tab" role="tab" id="tab-year" data-action="set-tab" data-tab="year" aria-controls="panel-year" aria-selected="false"><span class="tab-hanja">年運</span><span class="tab-ko">신년운세</span></button>
+    <button type="button" class="tab" role="tab" id="tab-match" data-action="set-tab" data-tab="match" aria-controls="panel-match" aria-selected="false"><span class="tab-hanja">宮合</span><span class="tab-ko">궁합</span></button>
+  </nav>
+
+  <main class="main" id="main">
+    <section class="panel" id="panel-today" data-panel="today" role="tabpanel" aria-labelledby="tab-today"></section>
+    <section class="panel" id="panel-chart" data-panel="chart" role="tabpanel" aria-labelledby="tab-chart" hidden></section>
+    <section class="panel" id="panel-ohang" data-panel="ohang" role="tabpanel" aria-labelledby="tab-ohang" hidden></section>
+    <section class="panel" id="panel-year" data-panel="year" role="tabpanel" aria-labelledby="tab-year" hidden></section>
+    <section class="panel" id="panel-match" data-panel="match" role="tabpanel" aria-labelledby="tab-match" hidden></section>
+  </main>
+
+  <footer class="colophon">
+    <p><strong>신통선생방통사주</strong> · 외부 API·네트워크 없이 기기에 내장된 데이터로만 계산합니다.</p>
+    <p>만세력·음양력: korean-lunar-calendar 0.4.0(KASI 기반) · 24절기(1920~2100): 한국천문연구원(KASI), 24기 입기 시각(1920-2100), 2026년 12월 17일 판 · 표준시: IANA tzdb Asia/Seoul</p>
+    <p>풀이는 전통 명리 상징을 정리한 참고·오락용 콘텐츠이며 과학적 예측이 아닙니다.</p>
+  </footer>
+</div>
+
+<!-- 홈 화면에 앱 설치 안내 — beforeinstallprompt 이벤트가 왔을 때만 작게 나타난다 -->
+<div class="install" id="installBanner" role="region" aria-label="홈 화면에 앱 설치" hidden>
+  <span class="install-seal" aria-hidden="true">曆</span>
+  <button type="button" class="install-btn" id="installBtn">홈 화면에 앱 설치</button>
+  <button type="button" class="install-close" id="installClose" aria-label="설치 안내 닫기">✕</button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="sheet-people" role="dialog" aria-modal="true" aria-labelledby="sheetPeopleTitle" hidden></section>
+<section class="sheet" id="sheet-profile" role="dialog" aria-modal="true" aria-labelledby="sheetProfileTitle" hidden></section>
+<section class="sheet" id="sheet-partner" role="dialog" aria-modal="true" aria-labelledby="sheetPartnerTitle" hidden></section>
+<section class="sheet" id="sheet-calendar" role="dialog" aria-modal="true" aria-labelledby="sheetCalendarTitle" hidden></section>
+
+<script src="data/saju-bundle.js"></script>
+<script src="saju-engine.js"></script>
+<script src="app.js"></script>
+<script>
+/* PWA 부가 스크립트 — Service Worker 등록과 홈 화면 설치 안내 (앱 본체 코드와 분리) */
+(function () {
+  'use strict';
+
+  // ---- Service Worker 등록: HTTPS 또는 localhost에서만 ----
+  var host = location.hostname;
+  var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || isLocal)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 오프라인 캐시를 못 써도 앱은 그대로 동작 */ });
+    });
+  }
+
+  // ---- 홈 화면에 앱 설치: beforeinstallprompt 이벤트가 왔을 때만 작은 배너로 ----
+  var DISMISS_KEY = 'saju_pwa_install_dismissed';
+  var banner = document.getElementById('installBanner');
+  var installBtn = document.getElementById('installBtn');
+  var closeBtn = document.getElementById('installClose');
+  if (!banner) return;
+
+  var deferredPrompt = null;
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+  function wasDismissed() {
+    try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function rememberDismissed() {
+    try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isStandalone() && !wasDismissed()) banner.hidden = false;
+  });
+
+  if (installBtn) installBtn.addEventListener('click', function () {
+    banner.hidden = true;
+    if (!deferredPrompt) return;
+    var prompt = deferredPrompt;
+    deferredPrompt = null;
+    prompt.prompt();
+    if (prompt.userChoice && prompt.userChoice.then) {
+      prompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') rememberDismissed();
+      }).catch(function () {});
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    banner.hidden = true;
+    rememberDismissed();
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    banner.hidden = true;
+    rememberDismissed();
+  });
+})();
+</script>
+</body>
+</html>
