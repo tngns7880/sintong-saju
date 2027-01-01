@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'v2';
+var CACHE_VERSION = 'v3';
 var CACHE_PREFIX = 'shintong-saju-';
 var CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -22,6 +22,13 @@ var PRECACHE_URLS = [
   './privacy.html',
   './terms.html',
   './contact.html',
+  './guide/',
+  './guide/index.html',
+  './guide/2027-jeongminyeon.html',
+  './guide/ohaeng-basics.html',
+  './guide/cheongan-jiji.html',
+  './guide/gunghap-guide.html',
+  './guide/saju-faq.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
