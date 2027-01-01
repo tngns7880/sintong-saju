@@ -84,6 +84,7 @@
 .doc-section p { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
 .doc-section p + p { margin-top: 7px; }
 .doc-section ul { margin: 7px 0 0; }
+.doc-section ul + p { margin-top: 8px; }
 .doc-section li {
   position: relative; padding-left: 12px;
   font-size: 14px; line-height: 1.7; color: var(--ink-2);
