@@ -818,6 +818,10 @@ select:disabled, input:disabled { opacity: .45; }
 }
 .colophon p + p { margin-top: 3px; }
 .colophon strong { color: var(--ink-2); }
+.colophon-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 7px; margin-top: 8px; font-size: 12px; font-weight: 600; }
+.colophon-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 3px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.colophon-nav a:active { color: var(--red-ink); }
+.colophon-nav span { color: var(--ink-3); }
 
 /* ---------------------------------------------------------------- 넓은 화면 */
 @media (min-width: 420px) {

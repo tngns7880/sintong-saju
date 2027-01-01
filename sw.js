@@ -6,7 +6,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'v1';
+var CACHE_VERSION = 'v2';
 var CACHE_PREFIX = 'shintong-saju-';
 var CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
@@ -18,6 +18,10 @@ var PRECACHE_URLS = [
   './saju-engine.js',
   './data/saju-bundle.js',
   './manifest.webmanifest',
+  './pages.css',
+  './privacy.html',
+  './terms.html',
+  './contact.html',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
